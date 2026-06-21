@@ -1,0 +1,451 @@
+/* ============================================
+   ОБЩИЕ СТИЛИ
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #faf5f0;
+    color: #4a3f3a;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #e8a0b4;
+}
+
+h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #d4a0b0;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: #4a3f3a;
+    margin-bottom: 20px;
+}
+
+h4 {
+    font-size: 1rem;
+    color: #8a7a72;
+    margin-bottom: 10px;
+}
+
+/* ============================================
+   ШАПКА
+   ============================================ */
+
+.header {
+    background: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 2px 20px rgba(232, 160, 180, 0.2);
+    border-bottom: 3px solid #f0d5de;
+    margin-bottom: 40px;
+}
+
+.logo h1 {
+    margin: 0;
+}
+
+.slogan {
+    color: #b8a39a;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   КНОПКИ
+   ============================================ */
+
+.btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #e8a0b4;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background: #d48a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232, 160, 180, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #e8a0b4;
+    border: 2px solid #e8a0b4;
+}
+
+.btn-secondary:hover {
+    background: #e8a0b4;
+    color: #ffffff;
+}
+
+/* ============================================
+   СЕКЦИИ КАЛЬКУЛЯТОРОВ
+   ============================================ */
+
+.calculator-section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.calculator-section h3 {
+    border-bottom: 2px solid #f0d5de;
+    padding-bottom: 12px;
+}
+
+/* ============================================
+   КАЛЬКУЛЯТОР 1: БАЗОВЫЙ
+   ============================================ */
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.calc-block {
+    max-width: 400px;
+}
+
+.display {
+    background: #faf5f0;
+    padding: 20px 25px;
+    font-size: 2.5rem;
+    text-align: right;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #4a3f3a;
+    min-height: 80px;
+    font-family: 'Courier New', monospace;
+    border: 2px solid #f0d5de;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.btn-calc {
+    padding: 18px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 12px;
+    background: #faf5f0;
+    color: #4a3f3a;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+.btn-calc:hover {
+    background: #f0d5de;
+}
+
+.btn-calc:active {
+    transform: scale(0.95);
+}
+
+.btn-calc.operator {
+    background: #fdf6f8;
+    color: #e8a0b4;
+}
+
+.btn-calc.operator:hover {
+    background: #e8a0b4;
+    color: #ffffff;
+}
+
+.btn-calc.equals {
+    background: #e8a0b4;
+    color: #ffffff;
+    grid-column: span 2;
+}
+
+.btn-calc.equals:hover {
+    background: #d48a9e;
+}
+
+.calc-info {
+    padding: 10px;
+}
+
+.result-box {
+    background: #faf5f0;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    border: 2px solid #f0d5de;
+    min-height: 60px;
+}
+
+.result-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #e8a0b4;
+}
+
+.history-box {
+    background: #faf5f0;
+    padding: 15px;
+    border-radius: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-box ul {
+    list-style: none;
+}
+
+.history-box li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0d5de;
+    font-size: 0.9rem;
+    color: #7a6b63;
+}
+
+.history-box li:last-child {
+    border-bottom: none;
+}
+
+.empty-history {
+    color: #b8a39a;
+    font-style: italic;
+    text-align: center;
+}
+
+.calc-actions {
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   КАЛЬКУЛЯТОР 2: РАСЧЕТ ЗАКАЗА
+   ============================================ */
+
+.order-calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.order-form {
+    padding: 10px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f0d5de;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #faf5f0;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #e8a0b4;
+}
+
+.form-group input[type="checkbox"] {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.order-result {
+    background: #faf5f0;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f0d5de;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0d5de;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-item.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #e8a0b4;
+}
+
+.result-item.total span:last-child {
+    font-size: 1.4rem;
+}
+
+/* ============================================
+   КАЛЬКУЛЯТОР 3: СРЕДНИЙ ЧЕК
+   ============================================ */
+
+.hint {
+    color: #8a7a72;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.average-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.average-form input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 15px;
+    border: 2px solid #f0d5de;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #faf5f0;
+    font-family: inherit;
+}
+
+.average-form input:focus {
+    outline: none;
+    border-color: #e8a0b4;
+}
+
+.average-result {
+    margin-top: 20px;
+    background: #faf5f0;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f0d5de;
+}
+
+/* ============================================
+   КАЛЬКУЛЯТОР 4: SWITCH
+   ============================================ */
+
+.switch-calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.switch-form {
+    padding: 10px;
+}
+
+.switch-result {
+    background: #faf5f0;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f0d5de;
+}
+
+/* ============================================
+   ПОДВАЛ
+   ============================================ */
+
+.footer {
+    background: #f0e8e3;
+    padding: 30px 0;
+    text-align: center;
+    border-top: 2px solid #e8dcd6;
+    margin-top: 40px;
+    color: #8a7a72;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 768px) {
+    .calc-grid,
+    .order-calc,
+    .switch-calc {
+        grid-template-columns: 1fr;
+    }
+    
+    .calc-block {
+        max-width: 100%;
+    }
+    
+    .buttons {
+        gap: 5px;
+    }
+    
+    .btn-calc {
+        padding: 15px;
+        font-size: 1.1rem;
+    }
+    
+    .average-form {
+        flex-direction: column;
+    }
+    
+    .average-form input {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .calculator-section {
+        padding: 20px 15px;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+        padding: 15px;
+    }
+    
+    .btn-calc {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}

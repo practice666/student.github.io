@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Boom - Управление товарами</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Baby Boom</h1>
+                <p class="slogan">Управление товарами и корзина</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Объектно-ориентированное приложение</h2>
+
+            <!-- ============================================
+                 БЛОК 1: ПОЛЬЗОВАТЕЛЬ
+                 ============================================ -->
+            <section class="app-section">
+                <h3>Профиль пользователя</h3>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">👩</div>
+                        <div class="user-details">
+                            <p><strong>Имя:</strong> <span id="userName">Гость</span></p>
+                            <p><strong>Email:</strong> <span id="userEmail">—</span></p>
+                            <p><strong>Возраст:</strong> <span id="userAge">—</span> лет</p>
+                            <p><strong>Роль:</strong> <span id="userRole">Посетитель</span></p>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn" id="editUserBtn">Редактировать профиль</button>
+                        <button class="btn btn-secondary" id="greetUserBtn">Приветствие</button>
+                    </div>
+                </div>
+
+                <!-- Модальное окно редактирования пользователя -->
+                <div class="modal" id="userModal">
+                    <div class="modal-content">
+                        <span class="modal-close" id="closeUserModal">&times;</span>
+                        <h3>Редактирование профиля</h3>
+                        <form id="userForm">
+                            <div class="form-group">
+                                <label for="editName">Имя:</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editEmail">Email:</label>
+                                <input type="email" id="editEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editAge">Возраст:</label>
+                                <input type="number" id="editAge" min="0" max="120" required>
+                            </div>
+                            <button type="submit" class="btn">Сохранить</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 БЛОК 2: УПРАВЛЕНИЕ ТОВАРАМИ
+                 ============================================ -->
+            <section class="app-section">
+                <h3>Управление товарами</h3>
+                
+                <!-- Форма добавления товара -->
+                <div class="add-product-form">
+                    <h4>Добавить товар</h4>
+                    <form id="productForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Название:</label>
+                                <input type="text" id="productName" placeholder="Футболка хлопковая" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice">Цена (₽):</label>
+                                <input type="number" id="productPrice" placeholder="990" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">Категория:</label>
+                                <select id="productCategory">
+                                    <option value="Одежда">Одежда</option>
+                                    <option value="Обувь">Обувь</option>
+                                    <option value="Аксессуары">Аксессуары</option>
+                                    <option value="Игрушки">Игрушки</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productStock">Количество:</label>
+                                <input type="number" id="productStock" value="10" min="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Добавить товар</button>
+                    </form>
+                </div>
+
+                <!-- Список товаров -->
+                <div class="product-list-header">
+                    <h4>Список товаров (<span id="productCount">0</span>)</h4>
+                    <button class="btn btn-secondary" id="clearProductsBtn">Очистить все</button>
+                </div>
+                <div class="product-list" id="productList">
+                    <p class="empty-message">Нет товаров. Добавьте первый товар!</p>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 БЛОК 3: КОРЗИНА ПОКУПОК
+                 ============================================ -->
+            <section class="app-section">
+                <h3>Корзина покупок</h3>
+                <div class="cart-header">
+                    <div class="cart-summary">
+                        <span>Товаров: <strong id="cartCount">0</strong></span>
+                        <span>Итого: <strong id="cartTotal">0 ₽</strong></span>
+                    </div>
+                    <button class="btn btn-secondary" id="clearCartBtn">Очистить корзину</button>
+                </div>
+                <div class="cart-list" id="cartList">
+                    <p class="empty-message">Корзина пуста. Добавьте товары!</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Baby Boom. Объектно-ориентированное приложение</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+ * ============================================
+ * ЗАДАНИЕ 1.7: ОБЪЕКТЫ В JAVASCRIPT
+ * Объектно-ориентированное приложение
+ * ============================================
+ */
+
+// ============================================
+// 1. ОБЪЕКТ "ПОЛЬЗОВАТЕЛЬ"
+// ============================================
+
+/**
+ * Конструктор для создания объектов пользователя
+ * @param {string} name - Имя пользователя
+ * @param {string} email - Email пользователя
+ * @param {number} age - Возраст пользователя
+ */
+function User(name, email, age) {
+    // Свойства объекта
+    this.name = name;
+    this.email = email;
+    this.age = age;
+    this.createdAt = new Date().toLocaleDateString('ru-RU');
+    this.role = 'Посетитель';
+    
+    // Методы объекта
+    this.greet = function() {
+        return `Привет, ${this.name}! Добро пожаловать в Baby Boom!`;
+    };
+    
+    this.updateProfile = function(newName, newEmail, newAge) {
+        if (newName) this.name = newName;
+        if (newEmail) this.email = newEmail;
+        if (newAge !== undefined && newAge !== null) this.age = newAge;
+        return `Профиль обновлен!`;
+    };
+    
+    this.getInfo = function() {
+        return `${this.name} (${this.email}), ${this.age} лет`;
+    };
+    
+    this.setRole = function(role) {
+        const roles = ['Посетитель', 'Покупатель', 'Постоянный покупатель', 'VIP'];
+        if (roles.includes(role)) {
+            this.role = role;
+            return `Роль изменена на: ${role}`;
+        }
+        return 'Недопустимая роль';
+    };
+}
+
+// Создаем экземпляр объекта "Пользователь"
+const currentUser = new User('Анна', 'anna@example.com', 28);
+
+// Обновляем роль
+currentUser.setRole('Покупатель');
+
+
+// ============================================
+// 2. МАССИВ ОБЪЕКТОВ "ТОВАРЫ"
+// ============================================
+
+/**
+ * Конструктор для создания объектов товара
+ * @param {string} name - Название товара
+ * @param {number} price - Цена товара
+ * @param {string} category - Категория товара
+ * @param {number} stock - Количество на складе
+ */
+function Product(id, name, price, category, stock) {
+    this.id = id;
+    this.name = name;
+    this.price = price;
+    this.category = category;
+    this.stock = stock || 0;
+    this.createdAt = new Date().toLocaleDateString('ru-RU');
+    
+    this.getInfo = function() {
+        return `${this.name} (${this.category}) — ${this.price} ₽, в наличии: ${this.stock} шт.`;
+    };
+    
+    this.getPriceWithDiscount = function(discountPercent) {
+        if (discountPercent < 0 || discountPercent > 100) return this.price;
+        return Math.round(this.price * (1 - discountPercent / 100));
+    };
+}
+
+// Массив товаров (изначально заполнен демо-данными)
+let products = [];
+let nextProductId = 1;
+
+// Создаем начальные товары
+const demoProducts = [
+    { name: 'Футболка хлопковая', price: 990, category: 'Одежда', stock: 15 },
+    { name: 'Демисезонная куртка', price: 2490, category: 'Одежда', stock: 8 },
+    { name: 'Кроссовки детские', price: 1490, category: 'Обувь', stock: 12 },
+    { name: 'Шапка вязаная', price: 590, category: 'Аксессуары', stock: 20 },
+    { name: 'Развивающий коврик', price: 1890, category: 'Игрушки', stock: 6 }
+];
+
+demoProducts.forEach(item => {
+    const product = new Product(
+        nextProductId++,
+        item.name,
+        item.price,
+        item.category,
+        item.stock
+    );
+    products.push(product);
+});
+
+
+// ============================================
+// 3. КОРЗИНА ПОКУПОК
+// ============================================
+
+/**
+ * Объект "Корзина" с методами для управления
+ */
+const cart = {
+    items: [],
+    
+    // Добавить товар в корзину
+    addItem: function(productId, quantity = 1) {
+        // Ищем товар в массиве продуктов
+        const product = products.find(p => p.id === productId);
+        if (!product) {
+            console.log('Товар не найден');
+            return false;
+        }
+        
+        if (product.stock < quantity) {
+            console.log(`Недостаточно товара на складе (доступно: ${product.stock})`);
+            return false;
+        }
+        
+        // Проверяем, есть ли уже этот товар в корзине
+        const existingItem = this.items.find(item => item.productId === productId);
+        if (existingItem) {
+            // Увеличиваем количество
+            existingItem.quantity += quantity;
+        } else {
+            // Добавляем новый товар
+            this.items.push({
+                productId: productId,
+                name: product.name,
+                price: product.price,
+                quantity: quantity,
+                addedAt: new Date().toLocaleString('ru-RU')
+            });
+        }
+        
+        // Уменьшаем количество на складе
+        product.stock -= quantity;
+        
+        console.log(`Товар "${product.name}" добавлен в корзину (${quantity} шт.)`);
+        return true;
+    },
+    
+    // Удалить товар из корзины
+    removeItem: function(productId) {
+        const index = this.items.findIndex(item => item.productId === productId);
+        if (index === -1) {
+            console.log('Товар не найден в корзине');
+            return false;
+        }
+        
+        const item = this.items[index];
+        // Возвращаем товар на склад
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            product.stock += item.quantity;
+        }
+        
+        this.items.splice(index, 1);
+        console.log(`Товар "${item.name}" удален из корзины`);
+        return true;
+    },
+    
+    // Изменить количество товара в корзине
+    updateQuantity: function(productId, newQuantity) {
+        if (newQuantity < 1) {
+            return this.removeItem(productId);
+        }
+        
+        const item = this.items.find(i => i.productId === productId);
+        if (!item) {
+            console.log('Товар не найден в корзине');
+            return false;
+        }
+        
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            // Возвращаем старый остаток на склад
+            product.stock += item.quantity;
+            // Проверяем, есть ли нужное количество на складе
+            if (product.stock < newQuantity) {
+                console.log(`Недостаточно товара (доступно: ${product.stock})`);
+                // Возвращаем обратно
+                product.stock -= item.quantity;
+                return false;
+            }
+            // Забираем новое количество со склада
+            product.stock -= newQuantity;
+        }
+        
+        item.quantity = newQuantity;
+        console.log(`Количество "${item.name}" обновлено до ${newQuantity} шт.`);
+        return true;
+    },
+    
+    // Получить общую сумму корзины
+    getTotal: function() {
+        let total = 0;
+        this.items.forEach(item => {
+            total += item.price * item.quantity;
+        });
+        return total;
+    },
+    
+    // Получить количество товаров в корзине
+    getCount: function() {
+        let count = 0;
+        this.items.forEach(item => {
+            count += item.quantity;
+        });
+        return count;
+    },
+    
+    // Очистить корзину
+    clear: function() {
+        // Возвращаем все товары на склад
+        this.items.forEach(item => {
+            const product = products.find(p => p.id === item.productId);
+            if (product) {
+                product.stock += item.quantity;
+            }
+        });
+        this.items = [];
+        console.log('Корзина очищена');
+        return true;
+    }
+};
+
+
+// ============================================
+// 4. ФУНКЦИИ ДЛЯ ОТОБРАЖЕНИЯ ДАННЫХ
+// ============================================
+
+// Отображение профиля пользователя
+function renderUser() {
+    const avatarEmojis = {
+        'Анна': '👩',
+        'Мария': '👩‍🦰',
+        'Елена': '👩‍🦳',
+        'Сергей': '👨',
+        'Дмитрий': '👨‍💼'
+    };
+    
+    const avatar = avatarEmojis[currentUser.name] || '👤';
+    document.getElementById('userAvatar').textContent = avatar;
+    document.getElementById('userName').textContent = currentUser.name;
+    document.getElementById('userEmail').textContent = currentUser.email;
+    document.getElementById('userAge').textContent = currentUser.age;
+    document.getElementById('userRole').textContent = currentUser.role;
+}
+
+// Отображение списка товаров
+function renderProducts() {
+    const container = document.getElementById('productList');
+    const countElement = document.getElementById('productCount');
+    
+    countElement.textContent = products.length;
+    
+    if (products.length === 0) {
+        container.innerHTML = '<p class="empty-message">Нет товаров. Добавьте первый товар!</p>';
+        return;
+    }
+    
+    let html = '';
+    products.forEach(product => {
+        html += `
+            <div class="product-item">
+                <div class="product-item-info">
+                    <span class="name">${product.name}</span>
+                    <span class="category">${product.category}</span>
+                    <span class="price">${product.price} ₽</span>
+                    <span class="stock">${product.stock} шт.</span>
+                    <span class="stock">${product.createdAt}</span>
+                </div>
+                <div class="product-item-actions">
+                    <button class="btn btn-small btn-secondary" onclick="addToCart(${product.id})">
+                        В корзину
+                    </button>
+                    <button class="btn btn-small btn-secondary" onclick="editProduct(${product.id})">
+                        Редактировать
+                    </button>
+                    <button class="btn btn-small btn-danger" onclick="deleteProduct(${product.id})">
+                        Удалить
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Отображение корзины
+function renderCart() {
+    const container = document.getElementById('cartList');
+    const countElement = document.getElementById('cartCount');
+    const totalElement = document.getElementById('cartTotal');
+    
+    const count = cart.getCount();
+    const total = cart.getTotal();
+    
+    countElement.textContent = count;
+    totalElement.textContent = total + ' ₽';
+    
+    if (cart.items.length === 0) {
+        container.innerHTML = '<p class="empty-message">Корзина пуста. Добавьте товары!</p>';
+        return;
+    }
+    
+    let html = '';
+    cart.items.forEach(item => {
+        html += `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <span class="name">${item.name}</span>
+                    <span class="price">${item.price} ₽ × ${item.quantity}</span>
+                    <span class="quantity">= ${item.price * item.quantity} ₽</span>
+                    <span style="font-size:0.8rem;color:#8a7a72;">${item.addedAt}</span>
+                </div>
+                <div class="product-item-actions">
+                    <button class="btn btn-small btn-secondary" onclick="updateCartQuantity(${item.productId}, ${item.quantity + 1})">
+                        ➕
+                    </button>
+                    <button class="btn btn-small btn-secondary" onclick="updateCartQuantity(${item.productId}, ${item.quantity - 1})">
+                        ➖
+                    </button>
+                    <button class="btn btn-small btn-danger" onclick="removeFromCart(${item.productId})">
+                        ✖️
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Обновление всего интерфейса
+function renderAll() {
+    renderUser();
+    renderProducts();
+    renderCart();
+}
+
+
+// ============================================
+// 5. ФУНКЦИИ ДЛЯ РАБОТЫ С ТОВАРАМИ (CRUD)
+// ============================================
+
+// Добавление товара
+function addProduct(name, price, category, stock) {
+    // Проверка ввода
+    if (!name || name.trim() === '') {
+        alert('❌ Введите название товара');
+        return false;
+    }
+    
+    if (isNaN(price) || price <= 0) {
+        alert('❌ Введите корректную цену (положительное число)');
+        return false;
+    }
+    
+    if (isNaN(stock) || stock < 0) {
+        alert('❌ Введите корректное количество (неотрицательное число)');
+        return false;
+    }
+    
+    const product = new Product(nextProductId++, name.trim(), price, category, stock);
+    products.push(product);
+    
+    renderAll();
+    console.log(`✅ Товар "${name}" добавлен!`);
+    return true;
+}
+
+// Удаление товара
+function deleteProduct(productId) {
+    if (!confirm('Вы уверены, что хотите удалить этот товар?')) {
+        return;
+    }
+    
+    // Проверяем, есть ли товар в корзине
+    const inCart = cart.items.some(item => item.productId === productId);
+    if (inCart) {
+        if (!confirm('Товар находится в корзине. Удалить его оттуда?')) {
+            return;
+        }
+        cart.removeItem(productId);
+    }
+    
+    const index = products.findIndex(p => p.id === productId);
+    if (index !== -1) {
+        const product = products[index];
+        products.splice(index, 1);
+        renderAll();
+        console.log(`✅ Товар "${product.name}" удален`);
+    }
+}
+
+// Редактирование товара
+function editProduct(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) {
+        alert('❌ Товар не найден');
+        return;
+    }
+    
+    const newName = prompt('Название товара:', product.name);
+    if (newName === null) return;
+    if (newName.trim() === '') {
+        alert('❌ Название не может быть пустым');
+        return;
+    }
+    
+    const newPrice = prompt('Цена (₽):', product.price);
+    if (newPrice === null) return;
+    if (isNaN(newPrice) || parseFloat(newPrice) <= 0) {
+        alert('❌ Введите корректную цену');
+        return;
+    }
+    
+    const newStock = prompt('Количество на складе:', product.stock);
+    if (newStock === null) return;
+    if (isNaN(newStock) || parseInt(newStock) < 0) {
+        alert('❌ Введите корректное количество');
+        return;
+    }
+    
+    // Обновляем свойства
+    product.name = newName.trim();
+    product.price = parseFloat(newPrice);
+    product.stock = parseInt(newStock);
+    
+    renderAll();
+    console.log(`✅ Товар обновлен!`);
+}
+
+// Очистка всех товаров
+document.getElementById('clearProductsBtn').addEventListener('click', function() {
+    if (!confirm('Вы уверены, что хотите удалить все товары?')) {
+        return;
+    }
+    
+    // Проверяем, есть ли товары в корзине
+    const hasItemsInCart = products.some(p => 
+        cart.items.some(item => item.productId === p.id)
+    );
+    
+    if (hasItemsInCart) {
+        if (!confirm('Некоторые товары находятся в корзине. Очистить корзину?')) {
+            return;
+        }
+        cart.clear();
+    }
+    
+    products = [];
+    renderAll();
+    console.log('🗑️ Все товары удалены');
+});
+
+
+// ============================================
+// 6. ФУНКЦИИ ДЛЯ РАБОТЫ С КОРЗИНОЙ
+// ============================================
+
+// Добавление в корзину (глобальная функция для onclick)
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) {
+        alert('❌ Товар не найден');
+        return;
+    }
+    
+    if (product.stock < 1) {
+        alert(`❌ Товар "${product.name}" закончился на складе`);
+        return;
+    }
+    
+    const quantity = parseInt(prompt(`Сколько "${product.name}" добавить в корзину? (доступно: ${product.stock})`, 1));
+    if (isNaN(quantity) || quantity < 1) {
+        return;
+    }
+    
+    if (product.stock < quantity) {
+        alert(`❌ Недостаточно товара (доступно: ${product.stock})`);
+        return;
+    }
+    
+    cart.addItem(productId, quantity);
+    renderAll();
+}
+
+// Удаление из корзины (глобальная функция для onclick)
+function removeFromCart(productId) {
+    if (!confirm('Удалить товар из корзины?')) {
+        return;
+    }
+    cart.removeItem(productId);
+    renderAll();
+}
+
+// Обновление количества в корзине (глобальная функция для onclick)
+function updateCartQuantity(productId, newQuantity) {
+    if (newQuantity < 1) {
+        removeFromCart(productId);
+        return;
+    }
+    cart.updateQuantity(productId, newQuantity);
+    renderAll();
+}
+
+// Очистка корзины
+document.getElementById('clearCartBtn').addEventListener('click', function() {
+    if (cart.items.length === 0) {
+        alert('Корзина уже пуста');
+        return;
+    }
+    
+    if (!confirm('Очистить корзину?')) {
+        return;
+    }
+    
+    cart.clear();
+    renderAll();
+    console.log('🗑️ Корзина очищена');
+});
+
+
+// ============================================
+// 7. РАБОТА С ПОЛЬЗОВАТЕЛЕМ
+// ============================================
+
+// Редактирование пользователя (модальное окно)
+document.getElementById('editUserBtn').addEventListener('click', function() {
+    document.getElementById('editName').value = currentUser.name;
+    document.getElementById('editEmail').value = currentUser.email;
+    document.getElementById('editAge').value = currentUser.age;
+    document.getElementById('userModal').classList.add('show');
+});
+
+document.getElementById('closeUserModal').addEventListener('click', function() {
+    document.getElementById('userModal').classList.remove('show');
+});
+
+document.getElementById('userModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.classList.remove('show');
+    }
+});
+
+document.getElementById('userForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('editName').value.trim();
+    const email = document.getElementById('editEmail').value.trim();
+    const age = parseInt(document.getElementById('editAge').value);
+    
+    if (!name) {
+        alert('❌ Введите имя');
+        return;
+    }
+    
+    if (!email || !email.includes('@')) {
+        alert('❌ Введите корректный email');
+        return;
+    }
+    
+    if (isNaN(age) || age < 0 || age > 120) {
+        alert('❌ Введите корректный возраст (0-120)');
+        return;
+    }
+    
+    currentUser.updateProfile(name, email, age);
+    document.getElementById('userModal').classList.remove('show');
+    renderAll();
+    alert('✅ Профиль обновлен!');
+});
+
+// Приветствие пользователя
+document.getElementById('greetUserBtn').addEventListener('click', function() {
+    const greeting = currentUser.greet();
+    const emojis = ['😊', '🎉', '🌟', '💖', '✨'];
+    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+    alert(`${greeting} ${randomEmoji}`);
+});
+
+
+// ============================================
+// 8. ДОБАВЛЕНИЕ ТОВАРА ЧЕРЕЗ ФОРМУ
+// ============================================
+
+document.getElementById('productForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('productName').value;
+    const price = parseFloat(document.getElementById('productPrice').value);
+    const category = document.getElementById('productCategory').value;
+    const stock = parseInt(document.getElementById('productStock').value);
+    
+    if (addProduct(name, price, category, stock)) {
+        this.reset();
+        document.getElementById('productStock').value = 10;
+    }
+});
+
+
+// ============================================
+// 9. ИНИЦИАЛИЗАЦИЯ
+// ============================================
+
+// Запуск приложения
+document.addEventListener('DOMContentLoaded', function() {
+    renderAll();
+    console.log('🚀 Приложение загружено!');
+    console.log(`📦 Товаров: ${products.length}`);
+    console.log(`👤 Пользователь: ${currentUser.getInfo()}`);
+});
+    </script>
+</body>
+</html>

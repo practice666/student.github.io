@@ -1,0 +1,786 @@
+/* ============================================
+   БАЗОВЫЕ СТИЛИ (общие для всех тем)
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    transition: all 0.4s ease;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 2.2rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Шапка --- */
+.header {
+    padding: 20px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    margin: 0;
+}
+
+.slogan {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    border-bottom-color: currentColor;
+}
+
+/* --- О нас --- */
+.about {
+    padding: 60px 0;
+}
+
+.about-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.highlight {
+    font-size: 1.2rem;
+    padding: 20px 30px;
+    border-radius: 16px;
+    border-left: 5px solid;
+    margin-bottom: 20px;
+}
+
+.address {
+    font-weight: 600;
+}
+
+/* --- Кнопка --- */
+.btn {
+    display: inline-block;
+    padding: 14px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* --- Каталог --- */
+.catalog {
+    padding: 60px 0;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-icon img {
+    width: 70%;
+    height: 70%;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.price {
+    display: inline-block;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.contacts {
+    padding: 60px 0;
+}
+
+.contacts-info {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+/* --- Подвал --- */
+.footer {
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer-small {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.theme-switcher-section {
+    padding: 40px 0 50px;
+    text-align: center;
+    border-top: 2px solid rgba(128, 128, 128, 0.2);
+}
+
+.theme-switcher-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.theme-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.theme-btn {
+    padding: 12px 30px;
+    border: 2px solid;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    font-family: inherit;
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.theme-btn:active {
+    transform: translateY(0);
+}
+
+.theme-btn.active {
+    cursor: default;
+    transform: scale(1.05);
+}
+
+.theme-hint {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+body.theme-light {
+    background-color: #faf5f0;
+    color: #4a3f3a;
+}
+
+.theme-light h1 {
+    color: #e8a0b4;
+}
+
+.theme-light h2 {
+    color: #d4a0b0;
+}
+
+.theme-light .header {
+    background: #ffffff;
+    box-shadow: 0 2px 20px rgba(232, 160, 180, 0.2);
+    border-bottom: 3px solid #f0d5de;
+}
+
+.theme-light .slogan {
+    color: #b8a39a;
+}
+
+.theme-light .nav-link {
+    color: #7a6b63;
+}
+
+.theme-light .nav-link:hover {
+    color: #e8a0b4;
+    border-bottom-color: #e8a0b4;
+}
+
+.theme-light .about {
+    background: #ffffff;
+}
+
+.theme-light .highlight {
+    background: #fdf6f8;
+    border-color: #e8a0b4;
+}
+
+.theme-light .address {
+    color: #e8a0b4;
+}
+
+.theme-light .btn {
+    background: #e8a0b4;
+    color: #ffffff;
+}
+
+.theme-light .btn:hover {
+    background: #d48a9e;
+    box-shadow: 0 8px 25px rgba(232, 160, 180, 0.3);
+}
+
+.theme-light .catalog {
+    background: #faf5f0;
+}
+
+.theme-light .card {
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.theme-light .card:hover {
+    box-shadow: 0 12px 35px rgba(232, 160, 180, 0.15);
+}
+
+.theme-light .price {
+    background: #fdf6f8;
+    color: #e8a0b4;
+}
+
+.theme-light .contacts {
+    background: #ffffff;
+}
+
+.theme-light .footer {
+    background: #f0e8e3;
+    color: #8a7a72;
+    border-top: 2px solid #e8dcd6;
+}
+
+.theme-light .theme-btn-light {
+    border-color: #e8a0b4;
+    color: #e8a0b4;
+}
+
+.theme-light .theme-btn-light:hover {
+    background: #e8a0b4;
+    color: #ffffff;
+}
+
+.theme-light .theme-btn-light.active {
+    background: #e8a0b4;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(232, 160, 180, 0.3);
+}
+
+.theme-light .theme-btn-dark {
+    border-color: #b8a39a;
+    color: #b8a39a;
+}
+
+.theme-light .theme-btn-dark:hover {
+    background: #b8a39a;
+    color: #ffffff;
+}
+
+.theme-light .theme-btn-dark.active {
+    background: #b8a39a;
+    color: #ffffff;
+}
+
+.theme-light .theme-btn-colorful {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.theme-light .theme-btn-colorful:hover {
+    background: #ff6b6b;
+    color: #ffffff;
+}
+
+.theme-light .theme-btn-colorful.active {
+    background: #ff6b6b;
+    color: #ffffff;
+}
+
+body.theme-dark {
+    background: #1a1a1a;
+    color: #d4c9c0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.theme-dark h1 {
+    color: #c9a87c;
+    letter-spacing: 3px;
+}
+
+.theme-dark h2 {
+    color: #c9a87c;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.theme-dark .header {
+    background: #0d0d0d;
+    border-bottom: 2px solid #c9a87c;
+}
+
+.theme-dark .slogan {
+    color: #8a7a6a;
+}
+
+.theme-dark .nav-link {
+    color: #b8a89a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.theme-dark .nav-link:hover {
+    color: #c9a87c;
+}
+
+.theme-dark .about {
+    background: #1a1a1a;
+}
+
+.theme-dark .highlight {
+    background: #252525;
+    border-color: #c9a87c;
+    border-radius: 8px;
+}
+
+.theme-dark .address {
+    color: #c9a87c;
+}
+
+.theme-dark .btn {
+    background: transparent;
+    color: #c9a87c;
+    border-radius: 0;
+    border: 2px solid #c9a87c;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.theme-dark .btn:hover {
+    background: #c9a87c;
+    color: #1a1a1a;
+}
+
+.theme-dark .catalog {
+    background: #121212;
+}
+
+.theme-dark .card {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 0;
+}
+
+.theme-dark .card:hover {
+    border-color: #c9a87c;
+}
+
+.theme-dark .card h3 {
+    color: #d4c9c0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.theme-dark .card p {
+    color: #8a7a6a;
+}
+
+.theme-dark .price {
+    color: #c9a87c;
+    border-bottom: 1px solid #c9a87c;
+    border-radius: 0;
+    background: transparent;
+}
+
+.theme-dark .contacts {
+    background: #1a1a1a;
+}
+
+.theme-dark .footer {
+    background: #0d0d0d;
+    color: #5a4a3a;
+    border-top: 1px solid #2a2a2a;
+}
+
+.theme-dark .theme-btn-light {
+    border-color: #b8a89a;
+    color: #b8a89a;
+}
+
+.theme-dark .theme-btn-light:hover {
+    background: #b8a89a;
+    color: #1a1a1a;
+}
+
+.theme-dark .theme-btn-light.active {
+    background: #b8a89a;
+    color: #1a1a1a;
+}
+
+.theme-dark .theme-btn-dark {
+    border-color: #c9a87c;
+    color: #c9a87c;
+}
+
+.theme-dark .theme-btn-dark:hover {
+    background: #c9a87c;
+    color: #1a1a1a;
+}
+
+.theme-dark .theme-btn-dark.active {
+    background: #c9a87c;
+    color: #1a1a1a;
+    box-shadow: 0 0 20px rgba(201, 168, 124, 0.3);
+}
+
+.theme-dark .theme-btn-colorful {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.theme-dark .theme-btn-colorful:hover {
+    background: #ff6b6b;
+    color: #1a1a1a;
+}
+
+.theme-dark .theme-btn-colorful.active {
+    background: #ff6b6b;
+    color: #1a1a1a;
+}
+
+body.theme-colorful {
+    background: linear-gradient(135deg, #fff7e6, #ffe8f0);
+    color: #2d2d2d;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+}
+
+.theme-colorful h1 {
+    background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.theme-colorful h2 {
+    color: #ff6b6b;
+    text-shadow: 3px 3px 0 #ffd93d;
+}
+
+.theme-colorful .header {
+    background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+    border-bottom: 5px solid #ffd93d;
+}
+
+.theme-colorful .logo h1 {
+    -webkit-text-fill-color: #ffffff;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.theme-colorful .slogan {
+    color: #fffbe6;
+    font-weight: 600;
+}
+
+.theme-colorful .nav-link {
+    color: #ffffff;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    border-bottom: none;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.theme-colorful .nav-link:hover {
+    background: #ffd93d;
+    color: #ff6b6b;
+    transform: scale(1.05);
+}
+
+.theme-colorful .about {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.theme-colorful .highlight {
+    background: linear-gradient(135deg, #fff0e6, #ffddf0);
+    border: 4px dashed #ff6b6b;
+    border-radius: 30px 10px 30px 10px;
+}
+
+.theme-colorful .address {
+    color: #ff6b6b;
+    font-weight: 700;
+    background: #ffd93d;
+    padding: 2px 12px;
+    border-radius: 10px;
+}
+
+.theme-colorful .btn {
+    background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+    color: #ffffff;
+    border: 3px solid #ffd93d;
+    box-shadow: 0 6px 0 #cc5555;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 50px;
+}
+
+.theme-colorful .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #cc5555;
+}
+
+.theme-colorful .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #cc5555;
+}
+
+.theme-colorful .catalog {
+    background: transparent;
+}
+
+.theme-colorful .card {
+    background: #ffffff;
+    border-radius: 30px 10px 30px 10px;
+    border: 3px solid #ffd93d;
+    box-shadow: 8px 8px 0 #ff6b6b;
+}
+
+.theme-colorful .card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 #ffa94d;
+}
+
+.theme-colorful .card:nth-child(1) { border-color: #ff6b6b; box-shadow: 8px 8px 0 #ff6b6b; }
+.theme-colorful .card:nth-child(2) { border-color: #ffa94d; box-shadow: 8px 8px 0 #ffa94d; }
+.theme-colorful .card:nth-child(3) { border-color: #6bcb6b; box-shadow: 8px 8px 0 #6bcb6b; }
+.theme-colorful .card:nth-child(4) { border-color: #6b9fff; box-shadow: 8px 8px 0 #6b9fff; }
+
+.theme-colorful .card:hover:nth-child(1) { box-shadow: 12px 12px 0 #ff6b6b; }
+.theme-colorful .card:hover:nth-child(2) { box-shadow: 12px 12px 0 #ffa94d; }
+.theme-colorful .card:hover:nth-child(3) { box-shadow: 12px 12px 0 #6bcb6b; }
+.theme-colorful .card:hover:nth-child(4) { box-shadow: 12px 12px 0 #6b9fff; }
+
+.theme-colorful .price {
+    background: #ffd93d;
+    color: #2d2d2d;
+}
+
+.theme-colorful .contacts {
+    background: rgba(255, 215, 61, 0.3);
+}
+
+.theme-colorful .contact-item {
+    background: #ffffff;
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: 3px solid #ff6b6b;
+    font-weight: 600;
+}
+
+.theme-colorful .footer {
+    background: linear-gradient(135deg, #ff6b6b, #ffa94d);
+    color: #ffffff;
+    border-top: 5px solid #ffd93d;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.theme-colorful .theme-btn-light {
+    border-color: #ffa94d;
+    color: #ffa94d;
+}
+
+.theme-colorful .theme-btn-light:hover {
+    background: #ffa94d;
+    color: #ffffff;
+}
+
+.theme-colorful .theme-btn-light.active {
+    background: #ffa94d;
+    color: #ffffff;
+}
+
+.theme-colorful .theme-btn-dark {
+    border-color: #6b6b6b;
+    color: #6b6b6b;
+}
+
+.theme-colorful .theme-btn-dark:hover {
+    background: #6b6b6b;
+    color: #ffffff;
+}
+
+.theme-colorful .theme-btn-dark.active {
+    background: #6b6b6b;
+    color: #ffffff;
+}
+
+.theme-colorful .theme-btn-colorful {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.theme-colorful .theme-btn-colorful:hover {
+    background: #ff6b6b;
+    color: #ffffff;
+}
+
+.theme-colorful .theme-btn-colorful.active {
+    background: #ff6b6b;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .contacts-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .highlight {
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+
+    .theme-buttons {
+        gap: 10px;
+    }
+
+    .theme-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+
+    .theme-btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+
+    .theme-switcher-section h3 {
+        font-size: 1rem;
+    }
+}

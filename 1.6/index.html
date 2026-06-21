@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Boom - Калькулятор</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Baby Boom</h1>
+                <p class="slogan">Калькулятор для покупателей</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Интерактивный калькулятор</h2>
+            <section class="calculator-section">
+                <h3>Базовый калькулятор</h3>
+                <div class="calc-grid">
+                    <div class="calc-block">
+                        <div class="display" id="calcDisplay">0</div>
+                        <div class="buttons">
+                            <button class="btn-calc" data-value="7">7</button>
+                            <button class="btn-calc" data-value="8">8</button>
+                            <button class="btn-calc" data-value="9">9</button>
+                            <button class="btn-calc operator" data-value="/">÷</button>
+                            
+                            <button class="btn-calc" data-value="4">4</button>
+                            <button class="btn-calc" data-value="5">5</button>
+                            <button class="btn-calc" data-value="6">6</button>
+                            <button class="btn-calc operator" data-value="*">×</button>
+                            
+                            <button class="btn-calc" data-value="1">1</button>
+                            <button class="btn-calc" data-value="2">2</button>
+                            <button class="btn-calc" data-value="3">3</button>
+                            <button class="btn-calc operator" data-value="-">−</button>
+                            
+                            <button class="btn-calc" data-value="0">0</button>
+                            <button class="btn-calc" data-value=".">.</button>
+                            <button class="btn-calc" data-value="C">C</button>
+                            <button class="btn-calc operator" data-value="+">+</button>
+                            
+                            <button class="btn-calc equals" data-value="=">=</button>
+                        </div>
+                    </div>
+                    <div class="calc-info">
+                        <h4>Результат:</h4>
+                        <div class="result-box" id="calcResult">
+                            <span class="result-number">0</span>
+                        </div>
+                        <div class="calc-actions">
+                            <button class="btn btn-secondary" id="clearHistory">Очистить историю</button>
+                        </div>
+                        <div class="history-box">
+                            <h4>История операций:</h4>
+                            <ul id="historyList">
+                                <li class="empty-history">Нет операций</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="calculator-section">
+                <h3>Расчет стоимости заказа</h3>
+                <div class="order-calc">
+                    <div class="order-form">
+                        <div class="form-group">
+                            <label for="productPrice">Цена товара (₽):</label>
+                            <input type="number" id="productPrice" value="990" min="0" step="10">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productQuantity">Количество:</label>
+                            <input type="number" id="productQuantity" value="1" min="1" max="99">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="discountSelect">Скидка:</label>
+                            <select id="discountSelect">
+                                <option value="0">Без скидки</option>
+                                <option value="10">10%</option>
+                                <option value="15">15%</option>
+                                <option value="20">20% (новая коллекция)</option>
+                                <option value="30">30% (распродажа)</option>
+                                <option value="50">50% (акция)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="isMember">
+                                Участник программы лояльности (+5% скидка)
+                            </label>
+                        </div>
+
+                        <button class="btn" id="calculateOrder">Рассчитать стоимость</button>
+                    </div>
+
+                    <div class="order-result">
+                        <h4>Результат расчета:</h4>
+                        <div class="result-item">
+                            <span>Сумма без скидки:</span>
+                            <span id="subtotalDisplay">0 ₽</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Скидка:</span>
+                            <span id="discountDisplay">0 ₽</span>
+                        </div>
+                        <div class="result-item total">
+                            <span>Итого к оплате:</span>
+                            <span id="totalDisplay">0 ₽</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Экономия:</span>
+                            <span id="savingDisplay">0 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="calculator-section">
+                <h3>Расчет среднего чека</h3>
+                <div class="average-calc">
+                    <p class="hint">Введите суммы нескольких покупок через запятую</p>
+                    <div class="average-form">
+                        <input type="text" id="purchasesInput" 
+                               placeholder="Например: 1500, 2300, 890, 3400">
+                        <button class="btn" id="calculateAverage">Рассчитать средний чек</button>
+                    </div>
+                    
+                    <div class="average-result" id="averageResult">
+                        <div class="result-item">
+                            <span>Количество покупок:</span>
+                            <span id="purchaseCount">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Общая сумма:</span>
+                            <span id="totalSum">0 ₽</span>
+                        </div>
+                        <div class="result-item total">
+                            <span>Средний чек:</span>
+                            <span id="averageSum">0 ₽</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Минимальная покупка:</span>
+                            <span id="minPurchase">0 ₽</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Максимальная покупка:</span>
+                            <span id="maxPurchase">0 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="calculator-section">
+                <h3>Определение скидки (Switch)</h3>
+                <div class="switch-calc">
+                    <div class="switch-form">
+                        <div class="form-group">
+                            <label for="customerType">Тип клиента:</label>
+                            <select id="customerType">
+                                <option value="regular">Обычный клиент</option>
+                                <option value="member">Участник клуба</option>
+                                <option value="vip">VIP-клиент</option>
+                                <option value="birthday">Именинник</option>
+                                <option value="new">Новый клиент</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderAmount">Сумма заказа (₽):</label>
+                            <input type="number" id="orderAmount" value="5000" min="0" step="100">
+                        </div>
+                        <button class="btn" id="calculateDiscount">Рассчитать скидку</button>
+                    </div>
+                    <div class="switch-result" id="discountResult">
+                        <div class="result-item">
+                            <span>Тип клиента:</span>
+                            <span id="customerTypeDisplay">—</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Скидка:</span>
+                            <span id="discountPercent">0%</span>
+                        </div>
+                        <div class="result-item total">
+                            <span>Итоговая сумма:</span>
+                            <span id="finalAmount">0 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Baby Boom. Калькулятор создан с ❤️</p>
+        </div>
+    </footer>
+    <script>
+    let calcDisplay = document.getElementById('calcDisplay');
+    let calcResult = document.getElementById('calcResult').querySelector('.result-number');
+    let historyList = document.getElementById('historyList');
+    let currentInput = '';
+    let previousInput = '';
+    let operation = null;
+    let shouldResetDisplay = false;
+
+    // Навешиваем обработчики на все кнопки
+    document.querySelectorAll('.btn-calc').forEach(button => {
+        button.addEventListener('click', function() {
+            const value = this.dataset.value;
+            
+            if (value === 'C') {
+                clearCalculator();
+                return;
+            }
+            
+            if (value === '=') {
+                calculateResult();
+                return;
+            }
+            
+            if (this.classList.contains('operator')) {
+                handleOperator(value);
+                return;
+            }
+            
+            // Это цифра или точка
+            handleNumber(value);
+        });
+    });
+
+    // Обработка ввода цифр
+    function handleNumber(value) {
+        if (shouldResetDisplay) {
+            currentInput = '';
+            shouldResetDisplay = false;
+        }
+        
+        if (value === '.' && currentInput.includes('.')) {
+            return; // Нельзя вводить больше одной точки
+        }
+        
+        currentInput += value;
+        updateDisplay(currentInput);
+    }
+
+    // Обработка операторов
+    function handleOperator(op) {
+        if (currentInput === '') return;
+        
+        if (previousInput !== '') {
+            calculateResult();
+        }
+        
+        operation = op;
+        previousInput = currentInput;
+        currentInput = '';
+        shouldResetDisplay = true;
+    }
+
+    // Вычисление результата
+    function calculateResult() {
+        if (currentInput === '' || previousInput === '') return;
+        
+        const prev = parseFloat(previousInput);
+        const curr = parseFloat(currentInput);
+        
+        if (isNaN(prev) || isNaN(curr)) return;
+        
+        let result;
+        let operationSymbol = '';
+        
+        // Использование операторов JavaScript
+        switch (operation) {
+            case '+':
+                result = prev + curr;
+                operationSymbol = '+';
+                break;
+            case '-':
+                result = prev - curr;
+                operationSymbol = '-';
+                break;
+            case '*':
+                result = prev * curr;
+                operationSymbol = '×';
+                break;
+            case '/':
+                if (curr === 0) {
+                    alert('❌ Ошибка: Деление на ноль невозможно!');
+                    clearCalculator();
+                    return;
+                }
+                result = prev / curr;
+                operationSymbol = '÷';
+                break;
+            default:
+                return;
+        }
+        
+        // Округление до 10 знаков
+        result = Math.round(result * 10000000000) / 10000000000;
+        
+        // Добавляем в историю
+        addHistory(`${prev} ${operationSymbol} ${curr} = ${result}`);
+        
+        // Обновляем результат
+        calcResult.textContent = result;
+        currentInput = String(result);
+        previousInput = '';
+        operation = null;
+        shouldResetDisplay = true;
+        updateDisplay(result);
+    }
+
+    // Очистка калькулятора
+    function clearCalculator() {
+        currentInput = '';
+        previousInput = '';
+        operation = null;
+        calcResult.textContent = '0';
+        updateDisplay('0');
+    }
+
+    // Обновление дисплея
+    function updateDisplay(value) {
+        if (value === '' || value === '-') {
+            calcDisplay.textContent = '0';
+            return;
+        }
+        calcDisplay.textContent = value;
+    }
+
+    // Добавление записи в историю
+    function addHistory(entry) {
+        if (historyList.querySelector('.empty-history')) {
+            historyList.innerHTML = '';
+        }
+        
+        const li = document.createElement('li');
+        li.textContent = entry;
+        historyList.prepend(li);
+        
+        // Ограничиваем историю 20 записями
+        while (historyList.children.length > 20) {
+            historyList.removeChild(historyList.lastChild);
+        }
+    }
+
+    // Очистка истории
+    document.getElementById('clearHistory').addEventListener('click', function() {
+        historyList.innerHTML = '<li class="empty-history">Нет операций</li>';
+    });
+
+    // Обработка клавиатуры
+    document.addEventListener('keydown', function(e) {
+        const key = e.key;
+        
+        if (key >= '0' && key <= '9') {
+            handleNumber(key);
+            return;
+        }
+        
+        if (key === '.') {
+            handleNumber(key);
+            return;
+        }
+        
+        if (key === '+' || key === '-' || key === '*' || key === '/') {
+            e.preventDefault();
+            handleOperator(key);
+            return;
+        }
+        
+        if (key === 'Enter' || key === '=') {
+            e.preventDefault();
+            calculateResult();
+            return;
+        }
+        
+        if (key === 'Escape' || key === 'c' || key === 'C') {
+            clearCalculator();
+            return;
+        }
+    });
+
+    document.getElementById('calculateOrder').addEventListener('click', function() {
+        // Получаем значения
+        let price = parseFloat(document.getElementById('productPrice').value);
+        let quantity = parseInt(document.getElementById('productQuantity').value);
+        let discount = parseInt(document.getElementById('discountSelect').value);
+        let isMember = document.getElementById('isMember').checked;
+        
+        // ПРОВЕРКА ВВОДА: валидация данных
+        if (isNaN(price) || price < 0) {
+            alert('❌ Пожалуйста, введите корректную цену товара (положительное число)');
+            return;
+        }
+        
+        if (isNaN(quantity) || quantity < 1) {
+            alert('❌ Пожалуйста, введите корректное количество (не менее 1)');
+            return;
+        }
+        
+        if (quantity > 99) {
+            alert('❌ Максимальное количество товара — 99 штук');
+            return;
+        }
+        
+        // Расчет суммы без скидки
+        let subtotal = price * quantity;
+        
+        // Расчет скидки с использованием if/else
+        let totalDiscount = 0;
+        
+        // Базовая скидка
+        if (discount > 0) {
+            totalDiscount = (subtotal * discount) / 100;
+        }
+        
+        // Дополнительная скидка для участников лояльности
+        if (isMember) {
+            let memberDiscount = (subtotal * 5) / 100;
+            totalDiscount += memberDiscount;
+        }
+        
+        // Дополнительная скидка при большой сумме
+        if (subtotal > 10000) {
+            let bigOrderDiscount = (subtotal * 3) / 100;
+            totalDiscount += bigOrderDiscount;
+        }
+        
+        // Итоговая сумма
+        let total = subtotal - totalDiscount;
+        
+        // Округление до целых
+        subtotal = Math.round(subtotal);
+        totalDiscount = Math.round(totalDiscount);
+        total = Math.round(total);
+        
+        // Вывод результатов
+        document.getElementById('subtotalDisplay').textContent = subtotal + ' ₽';
+        document.getElementById('discountDisplay').textContent = totalDiscount + ' ₽';
+        document.getElementById('totalDisplay').textContent = total + ' ₽';
+        document.getElementById('savingDisplay').textContent = totalDiscount + ' ₽';
+    });
+
+    document.getElementById('calculateAverage').addEventListener('click', function() {
+        let input = document.getElementById('purchasesInput').value;
+        
+        // ПРОВЕРКА ВВОДА: проверяем, что поле не пустое
+        if (input.trim() === '') {
+            alert('❌ Пожалуйста, введите суммы покупок');
+            return;
+        }
+        
+        // Разбиваем строку на массив чисел
+        let parts = input.split(',').map(s => s.trim());
+        let purchases = [];
+        
+        // Использование цикла for для проверки и преобразования данных
+        for (let i = 0; i < parts.length; i++) {
+            let num = parseFloat(parts[i]);
+            if (isNaN(num) || num < 0) {
+                alert(`❌ Ошибка: "${parts[i]}" не является корректной суммой`);
+                return;
+            }
+            purchases.push(num);
+        }
+        
+        // Проверка, что есть хотя бы одна покупка
+        if (purchases.length === 0) {
+            alert('❌ Введите хотя бы одну сумму');
+            return;
+        }
+        
+        // ИСПОЛЬЗОВАНИЕ ЦИКЛА for: вычисление общей суммы
+        let totalSum = 0;
+        for (let i = 0; i < purchases.length; i++) {
+            totalSum += purchases[i];
+        }
+        
+        // Вычисление среднего значения
+        let average = totalSum / purchases.length;
+        
+        // ИСПОЛЬЗОВАНИЕ ЦИКЛА while: поиск минимального и максимального значения
+        let minPurchase = purchases[0];
+        let maxPurchase = purchases[0];
+        let i = 1;
+        while (i < purchases.length) {
+            if (purchases[i] < minPurchase) {
+                minPurchase = purchases[i];
+            }
+            if (purchases[i] > maxPurchase) {
+                maxPurchase = purchases[i];
+            }
+            i++;
+        }
+        
+        // Округление
+        totalSum = Math.round(totalSum);
+        average = Math.round(average);
+        minPurchase = Math.round(minPurchase);
+        maxPurchase = Math.round(maxPurchase);
+        
+        // Вывод результатов
+        document.getElementById('purchaseCount').textContent = purchases.length;
+        document.getElementById('totalSum').textContent = totalSum + ' ₽';
+        document.getElementById('averageSum').textContent = average + ' ₽';
+        document.getElementById('minPurchase').textContent = minPurchase + ' ₽';
+        document.getElementById('maxPurchase').textContent = maxPurchase + ' ₽';
+    });
+
+    document.getElementById('calculateDiscount').addEventListener('click', function() {
+        let customerType = document.getElementById('customerType').value;
+        let amount = parseFloat(document.getElementById('orderAmount').value);
+        
+        // ПРОВЕРКА ВВОДА
+        if (isNaN(amount) || amount <= 0) {
+            alert('❌ Пожалуйста, введите корректную сумму заказа');
+            return;
+        }
+        
+        let discountPercent = 0;
+        let typeDisplay = '';
+        
+        // ИСПОЛЬЗОВАНИЕ SWITCH для определения скидки
+        switch (customerType) {
+            case 'regular':
+                typeDisplay = 'Обычный клиент';
+                if (amount >= 5000) {
+                    discountPercent = 5;
+                } else if (amount >= 2000) {
+                    discountPercent = 3;
+                } else {
+                    discountPercent = 0;
+                }
+                break;
+                
+            case 'member':
+                typeDisplay = 'Участник клуба';
+                if (amount >= 5000) {
+                    discountPercent = 15;
+                } else if (amount >= 2000) {
+                    discountPercent = 10;
+                } else {
+                    discountPercent = 5;
+                }
+                break;
+                
+            case 'vip':
+                typeDisplay = 'VIP-клиент ⭐';
+                discountPercent = 25;
+                break;
+                
+            case 'birthday':
+                typeDisplay = 'Именинник 🎂';
+                if (amount >= 3000) {
+                    discountPercent = 30;
+                } else {
+                    discountPercent = 20;
+                }
+                break;
+                
+            case 'new':
+                typeDisplay = 'Новый клиент';
+                discountPercent = 10;
+                break;
+                
+            default:
+                typeDisplay = 'Неизвестный тип';
+                discountPercent = 0;
+        }
+        
+        // Дополнительная проверка с использованием if
+        if (amount > 10000 && customerType !== 'vip') {
+            // Дополнительный бонус для крупных заказов
+            discountPercent += 3;
+        }
+        
+        // Расчет итоговой суммы
+        let discountAmount = (amount * discountPercent) / 100;
+        let finalAmount = amount - discountAmount;
+        
+        // Округление
+        discountPercent = Math.round(discountPercent);
+        discountAmount = Math.round(discountAmount);
+        finalAmount = Math.round(finalAmount);
+        
+        // Вывод результатов
+        document.getElementById('customerTypeDisplay').textContent = typeDisplay;
+        document.getElementById('discountPercent').textContent = discountPercent + '%';
+        document.getElementById('finalAmount').textContent = finalAmount + ' ₽';
+    });
+    document.querySelectorAll('#productPrice, #productQuantity, #discountSelect, #isMember').forEach(el => {
+        el.addEventListener('change', function() {
+            document.getElementById('calculateOrder').click();
+        });
+        el.addEventListener('input', function() {
+            document.getElementById('calculateOrder').click();
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+            document.getElementById('calculateOrder').click();
+            document.getElementById('calculateDiscount').click();
+        }, 100);
+    });
+    </script>
+</body>
+</html>
